@@ -1,101 +1,62 @@
-import Image from "next/image";
+import Hero from "@/components/hero"
+import ProjectCard from "@/components/project-card"
+import Contact from "@/components/contact"
+import NavBar from "@/components/nav"
+import About from "@/components/about"
+import ParticlesBackground from "@/components/particles-background"
 
-export default function Home() {
+const NAME = "Hello, i'm Hanzen Jonathan"
+const GPA = "3.83"
+
+const GITHUB_URL = "https://github.com/Hjonss/FaceMe-AI-Image_Detection"
+const SCREENSHOT_SRC = "/Images/home_project1.png"
+
+const GITHUB_URL_2 = "https://github.com/Hjonss/South-Jakarta-House-Price-Prediction"
+const SCREENSHOT_SRC_2 = "/Images/home_project2.png"
+
+export default function Page() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main className="relative min-h-dvh">
+      <ParticlesBackground />
+      <NavBar />
+      <Hero name={NAME} gpa={GPA} />
+      <About />
+      <section id="projects" className="mx-auto max-w-5xl scroll-mt-28 px-6 pb-16">
+        <h2 className="sr-only">Projects</h2>
+        <div className="grid gap-6 sm:grid-cols-2">
+          <ProjectCard
+            title="Face Me"
+            role="Role: Deep Learning Specialist"
+            description="Face Me and is an interactive web application to address the growing issue of misinformation from social media. The project
+            began with research focused on state of the art methods in computer vision. We investigated various techniques for detecting
+            AI-generated images, concluding that deep learning approach, specifically a Convolutional Neural Network (CNN) as the most
+            effective solution.
+            "
+            githubUrl={GITHUB_URL}
+            imageSrc={SCREENSHOT_SRC}
+            imageAlt="Screenshot of my project website"
+          />
+          <ProjectCard
+            title="South Jakarta House Price Prediction"
+            role="Role: Full-Stack Developer"
+            description="South Jakarta House Price Prediction Application is a data-driven web application deployed locally via Flack, and built to
+            provide a reliable tool for navigating the complexities of the real estate market. The project began with research focused on
+            various machine learning regression techniques to find the most accurate predictor of property values. After comparing four
+            distinct models including Linear Regression (76%), Ridge Regression (75%), Support Vector Regression (67%), and Random
+            Forest (86%); Random Forest model provide the most effective and accurate solution."
+            githubUrl={GITHUB_URL_2}
+            imageSrc={SCREENSHOT_SRC_2}
+            imageAlt="Screenshot of my second project"
+          />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+      </section>
+      <Contact
+        id="contact"
+        email="hanzen.jonathan@binus.ac.id"
+        phone="0852-2402-3332"
+        githubUrl="https://github.com/Hjonss"
+        linkedinUrl="https://www.linkedin.com/in/hanzen-jonathan-269226295/"
+      />
+    </main>
+  )
 }

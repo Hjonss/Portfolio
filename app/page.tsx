@@ -14,6 +14,9 @@ const SCREENSHOT_SRC = "/Images/home_project1.png"
 const GITHUB_URL_2 = "https://github.com/Hjonss/South-Jakarta-House-Price-Prediction"
 const SCREENSHOT_SRC_2 = "/Images/home_project2.png"
 
+const GITHUB_URL_3 = "https://github.com/Hjonss/deteksi-emosi-realtime"
+const SCREENSHOT_SRC_3 = "/Images/home_project3.png"
+
 export default function Page() {
   return (
     <main className="relative min-h-dvh">
@@ -47,6 +50,14 @@ export default function Page() {
             githubUrl={GITHUB_URL_2}
             imageSrc={SCREENSHOT_SRC_2}
             imageAlt="Screenshot of my second project"
+          />
+          <ProjectCard
+            title="Real Time Emotion Detection"
+            role="Role: Backend Developer"
+            description="Real-Time Emotion Detection Developed a high-performance computer vision web application to detect human facial emotions in real-time. Integrated a custom-trained YOLOv11 model with a FastAPI backend, utilizing WebSockets for low-latency data streaming. Implemented client-side rendering via HTML5 Canvas to optimize performance and achieve high FPS."
+            githubUrl={GITHUB_URL_3}
+            imageSrc={SCREENSHOT_SRC_3}
+            imageAlt="Screenshot of my third project"
           />
         </div>
       </section>
